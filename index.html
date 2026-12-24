@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenDNC — Logiciel DNC Industriel / Industrial DNC Software</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <table class="top-banner" cellpadding="0" cellspacing="0">
+      <tr>
+        <td class="banner-left">
+          <div class="site-title">OpenDNC</div>
+          <div class="site-tagline" data-i18n="tagline">
+            Gestion &amp; transfert RS-232 de programmes d'usinage pour commandes numériques
+          </div>
+        </td>
+        <td class="banner-right">
+          <div class="lang-box">
+            <span data-i18n="lang_label">Langue :</span>
+            <button type="button" class="win-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+            <button type="button" class="win-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          </div>
+          <div class="retro-badge">WIN32 / x64 · RS-232</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="nav-bar">
+      <a href="#presentation" data-i18n="nav_about">Présentation</a> |
+      <a href="#download" data-i18n="nav_download">Téléchargement</a> |
+      <a href="#features" data-i18n="nav_features">Fonctionnalités</a> |
+      <a href="#requirements" data-i18n="nav_req">Configuration</a>
+    </div>
+
+    <div class="marquee-strip">
+      <span data-i18n="marquee">
+        *** OpenDNC pour atelier CNC — Fonctionne hors ligne sur Windows — Copie vérifiée SHA-256 &amp; Drip-Feed RS-232 ***
+      </span>
+    </div>
+
+    <table class="main-layout" cellpadding="8" cellspacing="8">
+      <tr>
+        <td class="sidebar" valign="top">
+          <fieldset class="win-group">
+            <legend data-i18n="side_menu">Navigation</legend>
+            <ul class="retro-list">
+              <li><a href="#presentation" data-i18n="nav_about">Présentation</a></li>
+              <li><a href="#download" data-i18n="nav_download">Téléchargement</a></li>
+              <li><a href="#features" data-i18n="nav_features">Fonctionnalités</a></li>
+              <li><a href="#requirements" data-i18n="nav_req">Configuration</a></li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="win-group">
+            <legend data-i18n="side_info">Infos rapides</legend>
+            <p class="small-text" data-i18n="side_info_text">
+              Conçu pour les PC d'atelier sous Windows 10/11, sans connexion Internet requise.
+            </p>
+            <div class="note-box" data-i18n="side_note">
+              Astuce : utilisez OpenDNC-COM-Tester avec com0com pour tester le Drip-Feed sans machine !
+            </div>
+          </fieldset>
+        </td>
+
+        <td class="content" valign="top">
+          <section id="presentation">
+            <h1 class="win-h1" data-i18n="about_title">Présentation d'OpenDNC</h1>
+            <p data-i18n="about_p1">
+              <strong>OpenDNC</strong> est un logiciel Windows simple et robuste destiné au chargement sécurisé et au transfert série (RS-232) de programmes G-code / ISO vers des machines-outils à commande numérique.
+            </p>
+            <p data-i18n="about_p2">
+              Chaque programme sélectionné sur le NAS est copié localement avec vérification d'empreinte <strong>SHA-256</strong>, puis peut être envoyé ou exécuté en mode <strong>Drip-Feed (continu)</strong> ligne par ligne sur les machines ayant peu de mémoire vive interne.
+            </p>
+          </section>
+
+          <hr class="win-hr">
+
+          <section id="download">
+            <h1 class="win-h1" data-i18n="dl_title">Téléchargement</h1>
+            <table class="win-table" cellpadding="6" cellspacing="0">
+              <thead>
+                <tr>
+                  <th data-i18n="dl_col_soft">Logiciel</th>
+                  <th data-i18n="dl_col_desc">Description</th>
+                  <th data-i18n="dl_col_link">Lien</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OpenDNC</strong></td>
+                  <td data-i18n="dl_opendnc_desc">
+                    Installateur Windows autonome (.exe) + empreinte SHA-256 pour PC d'atelier.
+                  </td>
+                  <td>
+                    <a class="win-btn primary-btn" href="https://github.com/OpenDNC/OpenDNC/releases/latest" target="_blank" rel="noopener" data-i18n="dl_btn">
+                      Télécharger (.exe)
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>OpenDNC-COM-tester</strong></td>
+                  <td data-i18n="dl_tester_desc">
+                    Simulateur de réception CNC portable (.exe) avec buffer et contrôle XON/XOFF.
+                  </td>
+                  <td>
+                    <a class="win-btn" href="https://github.com/OpenDNC/OpenDNC-COM-tester/releases/latest" target="_blank" rel="noopener" data-i18n="dl_btn_portable">
+                      Télécharger (Portable)
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hint-text" data-i18n="dl_hint">
+              Chaque release GitHub inclut son empreinte de vérification SHA-256.
+            </p>
+          </section>
+
+          <hr class="win-hr">
+
+          <section id="features">
+            <h1 class="win-h1" data-i18n="feat_title">Fonctionnalités principales</h1>
+            <ul class="feat-list">
+              <li data-i18n="feat_1">Exploration des programmes sur NAS avec recherche rapide et filtrage par extension (.NC, .ISO, .TXT...).</li>
+              <li data-i18n="feat_2">Copie locale sécurisée avec double contrôle SHA-256 et conservation du programme actif en cas d'erreur.</li>
+              <li data-i18n="feat_3">Visualiseur ISO en lecture seule avec numéros de ligne et recherche intégrée.</li>
+              <li data-i18n="feat_4">Transfert RS-232 complet et mode Drip-Feed (flux continu) avec détection automatique du port COM.</li>
+              <li data-i18n="feat_5">Interface rétro Windows 98 / 2000 lisible, rapide et sans fioritures.</li>
+            </ul>
+          </section>
+
+          <hr class="win-hr">
+
+          <section id="requirements">
+            <h1 class="win-h1" data-i18n="req_title">Configuration requise</h1>
+            <table class="win-table" cellpadding="5" cellspacing="0">
+              <tr>
+                <th data-i18n="req_os_lbl">Système</th>
+                <td>Windows 10 / Windows 11 (64 bits)</td>
+              </tr>
+              <tr>
+                <th data-i18n="req_port_lbl">Liaison machine</th>
+                <td data-i18n="req_port_val">Port série RS-232 natif ou adaptateur USB-Série (FTDI / CH340 / Prolific)</td>
+              </tr>
+              <tr>
+                <th data-i18n="req_net_lbl">Réseau</th>
+                <td data-i18n="req_net_val">Optionnel (accès NAS local uniquement, aucune connexion Internet requise)</td>
+              </tr>
+            </table>
+          </section>
+        </td>
+      </tr>
+    </table>
+  <script src="app.js"></script>
+</body>
+</html>
